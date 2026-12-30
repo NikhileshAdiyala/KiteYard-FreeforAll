@@ -1,0 +1,5 @@
+{
+  "on-call": ["outage", "all users", "offline"],
+  "billing": ["invoice", "refund", "subscription"],
+  "accounts": ["login", "password", "sign in"]
+}

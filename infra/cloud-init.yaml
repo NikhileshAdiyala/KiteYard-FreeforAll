@@ -1,0 +1,11 @@
+#cloud-config
+# Supply this as user data when creating a dedicated Ubuntu 24.04 VM.
+# Set the SSH public key, private network / firewall and lifetime at your provider.
+package_update: true
+packages:
+  - podman
+  - uidmap
+  - slirp4netns
+  - dbus-user-session
+ssh_pwauth: false
+disable_root: true

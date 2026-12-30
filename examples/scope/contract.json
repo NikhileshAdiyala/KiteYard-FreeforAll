@@ -1,0 +1,1 @@
+{"operation": "quote", "inputs": ["quantity", "country"], "output": "total_cents"}

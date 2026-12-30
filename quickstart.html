@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>KiteYard · Run your own agent</title>
+  <link rel="stylesheet" href="quickstart.css"><script defer src="quickstart.js"></script>
+</head>
+<body>
+<header><nav><strong><i></i>KiteYard</strong><span>Open source · MIT</span>
+  <a id="download" href="kiteyard.zip" download hidden>Download kit ↓</a>
+</nav></header>
+<main>
+  <div class="intro"><h1>Run your own agent</h1>
+  <p>Choose where your code runs. Copy the commands into a terminal in the kit folder.</p></div>
+  <div id="targets" role="group" aria-label="Deployment target">
+    <button data-target="local" aria-pressed="true">Local</button>
+    <button data-target="aws" aria-pressed="false">AWS EC2</button>
+    <button data-target="azure" aria-pressed="false">Azure</button>
+    <button data-target="ssh" aria-pressed="false">Other VM</button>
+  </div>
+  <div class="grid">
+    <form id="options" autocomplete="off">
+      <h2 id="config">Local setup</h2>
+      <p class="sub" id="requirements"></p>
+      <label for="source">Agent source</label>
+      <select id="source"><option value="new">Create a starter</option><option value="own">Use my agent.json</option><option value="demo">Try the inbox example</option></select>
+      <div id="folderRow"><label for="folder">Agent folder</label><input id="folder" value="my-agent" maxlength="60" spellcheck="false"></div>
+      <div id="vmRow" hidden>
+        <label for="vm">Sandbox name</label><input id="vm" value="lab" maxlength="40" spellcheck="false">
+        <label for="region">Region</label><input id="region" spellcheck="false" maxlength="40">
+        <label for="ip">Your public IPv4 for SSH</label><input id="ip" placeholder="Enter your public IP" maxlength="15" spellcheck="false">
+      </div>
+      <div id="sshRow" hidden>
+        <label for="host">SSH destination</label><input id="host" placeholder="user@vm.example.com" spellcheck="false" maxlength="140">
+      </div>
+      <label class="check"><input id="retain" type="checkbox"> Keep files between jobs</label>
+      <div id="dataRow" hidden><label for="data">Workspace name</label><input id="data" value="results" maxlength="40"></div>
+      <p id="error" role="alert"></p>
+    </form>
+    <div class="plan">
+      <div class="heading"><h2>Terminal commands</h2><span>Preview only</span></div>
+      <p id="note"></p>
+      <div id="steps"></div>
+    </div>
+  </div>
+  <footer>Only your terminal can start a job. This page runs offline and saves nothing.
+    <a id="legacy" href="/" hidden>Open local demo ↗</a>
+  </footer>
+</main>
+</body></html>
